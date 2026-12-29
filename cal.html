@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown & Counter App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-slate-100 min-h-screen flex flex-col items-center justify-between p-4">
+
+    <!-- Navbar -->
+    <nav class="w-full max-w-md bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 rounded-2xl px-4 py-2.5 shadow-xl mb-6">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <span class="self-center text-xl font-black whitespace-nowrap text-white tracking-tight">smith</span>
+            </a>
+            <button id="menuToggle" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-zinc-400 rounded-lg md:hidden hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-amber-500" aria-controls="navbar-default" aria-expanded="false">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-zinc-800 rounded-xl bg-zinc-900/80 md:flex-row md:space-x-8 md:mt-0 md:border-0 md:bg-transparent">
+                    <li>
+                        <a href="uber.html" class="hover:text-indigo-400 transition-colors">uber</a>
+                    </li>
+                    <li>
+                        <a href="hotel.html" class="hover:text-indigo-400 transition-colors">hotel</a>
+                    </li>
+                    <li>
+                        <a href="cal.html" class="text-indigo-400 font-semibold">calculator</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+   
+    <main class="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-stretch justify-center gap-8 my-auto">
+
+        <!-- Countdown Timer -->
+        <section class="w-full max-w-md mx-auto rounded-3xl bg-slate-900/80 backdrop-blur-xl p-8 text-center shadow-2xl border border-slate-800/80 flex flex-col justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-3 text-white">
+                    Countdown Timer
+                </h1>
+                <p class="text-slate-400 mb-8">
+                    Time remaining
+                </p>
+
+                <div id="stopwatch"
+                    class="text-5xl sm:text-6xl font-extrabold tracking-wider text-cyan-400 mb-8 font-mono">
+                    03:00
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-center gap-3 flex-wrap mb-6">
+                    <button id="start"
+                        class="rounded-xl bg-green-500 px-6 py-3 font-semibold hover:bg-green-600 transition disabled:opacity-50 text-white">
+                        Start
+                    </button>
+                    <button id="stop" disabled
+                        class="rounded-xl bg-red-500 px-6 py-3 font-semibold hover:bg-red-600 transition disabled:opacity-50 text-white">
+                        Stop
+                    </button>
+                    <button id="resetTimer"
+                        class="rounded-xl bg-blue-500 px-6 py-3 font-semibold hover:bg-blue-600 transition text-white">
+                        Reset
+                    </button>
+                </div>
+
+                <p id="message" class="text-sm text-slate-400">
+                    Ready to start?
+                </p>
+            </div>
+        </section>
+
+        <!-- Counter App -->
+        <section class="w-full max-w-md mx-auto rounded-3xl bg-slate-900/80 backdrop-blur-xl p-8 text-center shadow-2xl border border-slate-800/80 flex flex-col justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-2 text-white">
+                    Counter App
+                </h1>
+                <p class="text-slate-400 mb-6">
+                    Start, stop, continue, or reset your counter.
+                </p>
+
+                <!-- Counter Display -->
+                <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl py-6 mb-6">
+                    <h2 id="counter"
+                        class="text-7xl font-extrabold text-cyan-400 tabular-nums">
+                        0
+                    </h2>
+                    <p class="text-slate-400 mt-2 text-sm uppercase tracking-widest font-semibold">
+                        Seconds
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <!-- Start and Stop -->
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <button id="starts"
+                        class="bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-800 disabled:text-slate-600 text-white font-semibold py-3 rounded-xl transition duration-200">
+                        Start
+                    </button>
+                    <button id="stops" disabled
+                        class="bg-red-500 hover:bg-red-600 disabled:bg-slate-800 disabled:text-slate-600 text-white font-semibold py-3 rounded-xl transition duration-200">
+                        Stop
+                    </button>
+                </div>
+
+                <!-- Continue and Reset -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <button id="contiue"
+                        class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition duration-200">
+                        Continue
+                    </button>
+                    <button id="resetCounter"
+                        class="bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition duration-200">
+                        Reset
+                    </button>
+                </div>
+
+                <p class="text-slate-500 text-sm">
+                    Built with HTML, Tailwind CSS & JavaScript
+                </p>
+            </div>
+        </section>
+
+    </main>
+        <script src="cal.js"> </script>
+    </body>
+    </html>
